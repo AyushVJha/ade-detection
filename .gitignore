@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+*.pt
+*.pth
+*.pkl
+*.safetensors
+models/
+.vscode/
+.idea/
