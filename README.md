@@ -1,125 +1,86 @@
 
 
 ```markdown
-# Adverse Drug Event (ADE) Detection from Clinical Notes
+# ADE Detection from Clinical Notes
 
-A complete NLP pipeline for identifying Adverse Drug Events in clinical text using BioClinicalBERT.  
-This project includes both **Named Entity Recognition (NER)** and **binary ADE classification** components, designed for pharmacovigilance and clinical research workflows.
+This repository contains a two-stage NLP pipeline for detecting Adverse Drug Events (ADEs) in clinical text using BioClinicalBERT. The project includes both ADE classification and a medical NER component for extracting relevant entities.
 
----
+## Overview
 
-## 1. Overview
+The system processes raw clinical sentences, identifies whether an ADE is present, and extracts drug and symptom mentions. It is designed as a modular framework that can be integrated into larger pharmacovigilance or clinical analytics workflows.
 
-This project processes raw clinical notes and automatically identifies whether a sentence contains an adverse drug event. It further detects drug and symptom entities using a medical NER model.
+## Key Results
 
-The system is built for research and demonstration purposes and can be extended to full-scale medical NLP pipelines.
+- ADE Classification F1-Score: 92.4%
+- ADE Classification AUC-ROC: 98.9%
+- NER Entity F1-Score: 70.8%
+- Dataset: ADE Corpus V2 (23,516 clinical sentences)
 
----
+## Architecture
 
-## 2. Key Results
+1. Named Entity Recognition using BioClinicalBERT  
+2. Binary ADE classification using a fine-tuned BioClinicalBERT model
 
-| Task                     | Metric               | Score     |
-|-------------------------|----------------------|-----------|
-| ADE Classification      | F1-Score             | **92.4%** |
-| ADE Classification      | AUC-ROC              | **98.9%** |
-| Medical NER             | Entity F1-Score      | **70.8%** |
-| Dataset                 | ADE Corpus V2        | 23,516 sentences |
+Both components operate independently and can be used separately or combined in a pipeline.
 
----
-
-## 3. Architecture
-
-### **Dual-Pipeline System**
-
-#### A. Named Entity Recognition (NER)
-- Model: **BioClinicalBERT**
-- Identifies:  
-  - Drug names  
-  - Symptoms / reactions  
-  - Medical events  
-
-#### B. ADE Binary Classifier
-- Model: **BioClinicalBERT (fine-tuned)**
-- Output: `ADE` or `No ADE`
-
-This setup allows entity extraction + classification for full pharmacovigilance analysis.
-
----
-
-## 4. Project Structure
+## Project Structure
 
 ```
 
 ade-detection/
-│
-├── src/
-│   ├── data_loader.py
-│   ├── classifier_model.py
-│   ├── ner_model.py
-│   └── inference.py
-│
-├── demo/
-│   └── app.py  (Gradio demo)
-│
-├── requirements.txt
-└── README.md
+src/
+data_loader.py
+classifier_model.py
+ner_model.py
+inference.py
+demo/
+app.py
+requirements.txt
 
-````
+```
 
----
+## Usage
 
-## 5. Quick Start
+Install dependencies:
 
-### Install dependencies
-```bash
+```
+
 pip install -r requirements.txt
-````
 
-### Train both NER + classifier
+```
 
-```bash
+Train the models:
+
+```
+
 cd src
 python train.py
+
 ```
 
-### Run inference
+Run inference:
 
-```bash
+```
+
 python inference.py
+
 ```
 
-### Launch the web demo
+Launch the demo interface:
 
-```bash
+```
+
 cd ../demo
 python app.py
+
 ```
 
----
+## Technologies
 
-## 6. Tech Stack
+PyTorch, HuggingFace Transformers, spaCy, scikit-learn, SHAP, Gradio
 
-* BioClinicalBERT (HuggingFace)
-* PyTorch
-* spaCy
-* scikit-learn
-* SHAP (explainability)
-* Gradio (demo interface)
-
----
-
-## 7. Use Cases
-
-* Pharmacovigilance
-* Clinical risk assessment
-* Drug safety signal detection
-* Research in medical NLP
-
----
-
-## 8. License
+## License
 
 MIT License
+```
 
-````
- **Readme templates for the other two projects** as well.
